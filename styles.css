@@ -1,0 +1,578 @@
+/* ============================================================
+   Anna Belt — THE HEAT | EP
+   1970s fire theme. Deep burnt red background, warm orange tones,
+   white text. Cormorant Garamond for all large titles/headings.
+
+   Design rule: NO solid rectangular boxes. Every section sits in a
+   soft radial glow that dissolves into the background (see .glow).
+   The outer color is always the glow color at ZERO opacity
+   (e.g. rgba(150,45,20,0)) — never the keyword "transparent",
+   which fades toward gray and leaves a muddy halo.
+   ============================================================ */
+
+/* ---------- Design tokens ---------- */
+:root {
+  --bg: #6e1f12;            /* deep burnt red background */
+  --bg-deep: #5a160c;       /* slightly deeper red for nav/footer */
+  --text: #fdf4ec;          /* warm white */
+  --text-dim: #f3d9c6;      /* dimmed warm white for body copy */
+  --ember: #ff7a2f;         /* warm orange accent / ember */
+  --ember-bright: #ffb066;  /* brighter flare */
+
+  --serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+  --maxw: 1100px;           /* content max width */
+}
+
+/* ---------- Reset-ish ---------- */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }   /* smooth-scroll for nav links */
+
+body {
+  margin: 0;
+  font-family: var(--sans);
+  color: var(--text);
+  /* Deep burnt-red base with a faint warm vertical gradient so the
+     page itself feels lit from within, not flat. */
+  background:
+    radial-gradient(120% 80% at 50% -10%, #8a2c17 0%, rgba(138,44,23,0) 55%),
+    linear-gradient(180deg, #6e1f12 0%, #5d1810 100%);
+  background-attachment: fixed;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; }
+
+img { max-width: 100%; display: block; }
+
+/* ============================================================
+   TOP NAV BAR
+   ============================================================ */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  padding: 0.85rem 1.5rem;
+  background: rgba(74, 18, 10, 0.92);
+  backdrop-filter: blur(6px);
+}
+
+.nav__brand {
+  font-family: var(--serif);
+  font-size: 1.35rem;
+  letter-spacing: 0.22em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.nav__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+
+.nav__links a {
+  text-decoration: none;
+  font-size: 0.8rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  transition: color 0.2s ease;
+}
+
+.nav__links a:hover { color: var(--ember-bright); }
+
+/* ============================================================
+   HERO / HEADER
+   ============================================================ */
+.hero {
+  position: relative;
+  min-height: 70vh;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  overflow: hidden;
+}
+
+/* Hero photo placeholder fills the header behind the title */
+.photo--hero {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  font-size: 1rem;
+  border-radius: 0;
+}
+
+/* Warm wash + bottom fade so the title is readable and the photo
+   melts into the page below instead of ending on a hard edge. */
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(90,22,12,0.15) 0%, rgba(94,24,16,0.85) 100%),
+    radial-gradient(70% 90% at 80% 20%, rgba(255,122,47,0.25) 0%, rgba(255,122,47,0) 60%);
+  pointer-events: none;
+}
+
+.hero__overlay {
+  position: relative;
+  z-index: 2;
+  text-align: right;
+  padding: 2.5rem 2rem;
+}
+
+.hero__title {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(2.4rem, 7vw, 5rem);
+  letter-spacing: 0.12em;
+  margin: 0;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.45);
+}
+
+.hero__divider {
+  font-weight: 300;
+  opacity: 0.7;
+  padding: 0 0.15em;
+}
+
+.hero__tag {
+  font-family: var(--serif);
+  font-size: clamp(1rem, 2.5vw, 1.5rem);
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  margin: 0.4rem 0 0;
+  color: var(--ember-bright);
+}
+
+/* ============================================================
+   SECTIONS + THE RADIAL GLOW
+   Each section is a generous, borderless block. The .glow element
+   carries the soft radial background that concentrates on the text
+   and dissolves to zero-opacity at the edges. Percentages are tuned
+   per section via the .glow--* modifiers below.
+   ============================================================ */
+.section {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+.glow {
+  padding: 4rem 3rem;          /* generous padding, no border */
+  border-radius: 0;            /* edges come from the gradient, not a box */
+  /* Default glow — overridden per section. Note the outer stop uses
+     rgba(150,45,20,0), the glow color at zero opacity, NOT transparent. */
+  background: radial-gradient(
+    ellipse 65% 60% at center,
+    rgba(196, 70, 30, 0.95) 0%,
+    rgba(178, 56, 22, 0.5) 32%,
+    rgba(150, 45, 20, 0) 60%
+  );
+}
+
+/* Per-section tuning — wider/taller glows hold more text without a
+   visible edge. Outer stop is ALWAYS the glow color at 0 opacity. */
+
+.glow--about {
+  background: radial-gradient(
+    ellipse 70% 65% at center,
+    rgba(196, 70, 30, 0.95) 0%,
+    rgba(178, 56, 22, 0.5) 36%,
+    rgba(150, 45, 20, 0) 66%
+  );
+}
+
+.glow--releases {
+  background: radial-gradient(
+    ellipse 68% 62% at center,
+    rgba(196, 70, 30, 0.95) 0%,
+    rgba(178, 56, 22, 0.5) 34%,
+    rgba(150, 45, 20, 0) 62%
+  );
+}
+
+.glow--appearances {
+  background: radial-gradient(
+    ellipse 75% 70% at center,
+    rgba(196, 70, 30, 0.92) 0%,
+    rgba(178, 56, 22, 0.48) 40%,
+    rgba(150, 45, 20, 0) 70%
+  );
+}
+
+.glow--gallery {
+  background: radial-gradient(
+    ellipse 80% 72% at center,
+    rgba(196, 70, 30, 0.9) 0%,
+    rgba(178, 56, 22, 0.45) 42%,
+    rgba(150, 45, 20, 0) 72%
+  );
+}
+
+.glow--create {
+  background: radial-gradient(
+    ellipse 60% 60% at center,
+    rgba(210, 80, 32, 0.95) 0%,
+    rgba(180, 58, 22, 0.5) 32%,
+    rgba(150, 45, 20, 0) 60%
+  );
+  text-align: center;
+}
+
+.glow--contact {
+  background: radial-gradient(
+    ellipse 55% 55% at center,
+    rgba(196, 70, 30, 0.95) 0%,
+    rgba(178, 56, 22, 0.5) 30%,
+    rgba(150, 45, 20, 0) 58%
+  );
+  text-align: center;
+}
+
+/* ---------- Shared section title ---------- */
+.section__title {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  letter-spacing: 0.16em;
+  margin: 0 0 1.5rem;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.3);
+}
+
+/* ============================================================
+   PHOTO PLACEHOLDERS
+   Gray labeled blocks so real photos can be swapped in later.
+   ============================================================ */
+.photo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: repeating-linear-gradient(
+    45deg,
+    #8a8a8a,
+    #8a8a8a 12px,
+    #7e7e7e 12px,
+    #7e7e7e 24px
+  );
+  color: #2b2b2b;
+  font-family: var(--sans);
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border-radius: 4px;
+  min-height: 120px;
+  padding: 1rem;
+}
+
+/* ============================================================
+   ABOUT
+   ============================================================ */
+.about__body {
+  display: flex;
+  gap: 2.5rem;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.about__bio {
+  flex: 1 1 320px;
+  color: var(--text-dim);
+  font-size: 1.05rem;
+}
+
+.about__bio p { margin: 0 0 1rem; }
+
+/* ---------- Social icon placeholders ---------- */
+.socials {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+/* In About the icons stack in a column beside the bio */
+.about__body .socials {
+  flex-direction: column;
+}
+
+.social {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--text);
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  text-decoration: none;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.social:hover {
+  background: var(--ember);
+  transform: translateY(-2px);
+}
+
+/* ============================================================
+   RELEASES
+   ============================================================ */
+.releases__body {
+  display: flex;
+  gap: 2.5rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.releases__blurb {
+  flex: 1 1 300px;
+  color: var(--text-dim);
+  font-size: 1.1rem;
+  margin: 0;
+}
+
+.photo--release {
+  flex: 1 1 280px;
+  min-height: 220px;
+}
+
+/* ============================================================
+   APPEARANCES
+   Rows: date | time | venue | title | url
+   ============================================================ */
+.appearances__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.appearance {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.4rem 0.75rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: 0.95rem;
+  letter-spacing: 0.06em;
+}
+
+/* Pipe separators between fields (visual "date | time | venue ...") */
+.appearance > * + *::before {
+  content: "|";
+  margin-right: 0.75rem;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.appearance__date { font-weight: 600; }
+.appearance__venue { color: var(--text-dim); }
+.appearance__name { font-style: italic; }
+
+.appearance__url {
+  color: var(--ember-bright);
+  text-decoration: none;
+}
+.appearance__url:hover { text-decoration: underline; }
+
+/* ============================================================
+   GALLERY
+   ============================================================ */
+.gallery__grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.85rem;
+}
+
+.photo--gallery {
+  aspect-ratio: 1 / 1;
+  min-height: 0;
+  font-size: 0.7rem;
+}
+
+/* ============================================================
+   BURN YOUR PHOTOS — the fire button (Phase 1)
+   Charred, uneven burnt-paper edge + ember-glow flicker on hover.
+   Pure CSS animation, no JS.
+   ============================================================ */
+.create__sub {
+  color: var(--text-dim);
+  font-size: 1.05rem;
+  margin: 0 0 2rem;
+}
+
+.burn-btn {
+  position: relative;
+  display: inline-block;
+  padding: 1.1rem 2.6rem;
+  font-family: var(--serif);
+  font-size: 1.5rem;
+  letter-spacing: 0.12em;
+  text-decoration: none;
+  color: var(--text);
+  cursor: pointer;
+
+  /* Warm charred paper fill */
+  background:
+    radial-gradient(120% 140% at 50% 0%, #c2461e 0%, #7a2410 70%, #4a1408 100%);
+
+  /* Uneven, charred edge: an organic blobby border-radius so it doesn't
+     read as a clean rectangle. Tweak these values to char it differently. */
+  border-radius: 14px 22px 16px 26px / 22px 14px 26px 16px;
+  border: 2px solid #2a0d04;          /* burnt-black scorched rim */
+
+  /* Inner shadow = charring creeping in from the edges; outer = ember bed */
+  box-shadow:
+    inset 0 0 18px rgba(0, 0, 0, 0.65),
+    inset 0 0 4px rgba(0, 0, 0, 0.8),
+    0 0 18px rgba(255, 90, 20, 0.45);
+
+  transition: transform 0.15s ease;
+}
+
+/* A soft ember bed glowing UNDER the button, blurred so it has no edge */
+.burn-btn::before {
+  content: "";
+  position: absolute;
+  inset: -8px -10px -14px -10px;
+  z-index: -1;
+  border-radius: inherit;
+  background: radial-gradient(
+    60% 80% at 50% 100%,
+    rgba(255, 120, 30, 0.7) 0%,
+    rgba(255, 90, 20, 0) 70%
+  );
+  filter: blur(8px);
+  /* Flickering ember — always subtly alive */
+  animation: ember-flicker 2.4s ease-in-out infinite;
+}
+
+.burn-btn__label {
+  position: relative;
+  text-shadow: 0 0 10px rgba(255, 140, 40, 0.55);
+}
+
+/* ---------- Hover: flare the text orange + intensify the embers ---------- */
+.burn-btn:hover {
+  transform: translateY(-2px);
+}
+
+.burn-btn:hover .burn-btn__label {
+  color: var(--ember-bright);
+  /* Rapid flare so the text looks like it's catching fire */
+  animation: text-flare 0.5s ease-in-out infinite alternate;
+}
+
+.burn-btn:hover::before {
+  animation: ember-flicker 0.45s ease-in-out infinite;
+}
+
+/* ---------- Keyframes ---------- */
+@keyframes ember-flicker {
+  0%, 100% { opacity: 0.55; transform: scale(1); }
+  25%      { opacity: 0.9;  transform: scale(1.04); }
+  50%      { opacity: 0.7;  transform: scale(0.98); }
+  75%      { opacity: 1;    transform: scale(1.05); }
+}
+
+@keyframes text-flare {
+  from {
+    color: var(--ember);
+    text-shadow: 0 0 8px rgba(255, 110, 30, 0.6);
+  }
+  to {
+    color: var(--ember-bright);
+    text-shadow:
+      0 0 14px rgba(255, 170, 80, 0.9),
+      0 0 26px rgba(255, 110, 30, 0.7);
+  }
+}
+
+/* Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .burn-btn::before,
+  .burn-btn:hover .burn-btn__label { animation: none; }
+}
+
+.create__soon {
+  margin: 2.5rem auto 0;
+  max-width: 32rem;
+  color: var(--text-dim);
+  font-style: italic;
+}
+
+/* ============================================================
+   CONTACT
+   ============================================================ */
+.contact__email {
+  font-family: var(--serif);
+  font-size: clamp(1.2rem, 3vw, 1.8rem);
+  letter-spacing: 0.08em;
+  margin: 0;
+}
+
+.contact__email a {
+  color: var(--ember-bright);
+  text-decoration: none;
+}
+.contact__email a:hover { text-decoration: underline; }
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.footer {
+  text-align: center;
+  padding: 2.5rem 1.5rem 3.5rem;
+}
+
+.socials--footer {
+  justify-content: center;
+  margin-bottom: 1.25rem;
+}
+
+.footer__copy {
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  color: var(--text-dim);
+  margin: 0;
+}
+
+/* ============================================================
+   RESPONSIVE — mobile
+   ============================================================ */
+@media (max-width: 760px) {
+  .glow { padding: 3rem 1.5rem; }
+
+  .hero { min-height: 56vh; }
+  .hero__overlay { text-align: center; width: 100%; }
+
+  /* 2-up gallery on small screens */
+  .gallery__grid { grid-template-columns: repeat(2, 1fr); }
+
+  /* Social icons go horizontal under the bio */
+  .about__body .socials { flex-direction: row; }
+
+  /* Stack appearance fields and drop the pipe separators for clarity */
+  .appearance { flex-direction: column; gap: 0.1rem; }
+  .appearance > * + *::before { content: none; }
+}
+
+@media (max-width: 420px) {
+  .gallery__grid { grid-template-columns: 1fr; }
+}
