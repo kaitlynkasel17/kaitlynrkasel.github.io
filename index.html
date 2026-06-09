@@ -19,28 +19,12 @@
 <body>
 
   <!-- ============================================================
-       TOP NAV BAR
-       "ANNA BELT" on the left, smooth-scroll links on the right.
-       Links point to section IDs below. "Create" -> Burn Your Photos.
-       ============================================================ -->
-  <header class="nav" id="top">
-    <a class="nav__brand" href="#top">ANNA BELT</a>
-    <nav class="nav__links">
-      <a href="#about">About</a>
-      <a href="#releases">Releases</a>
-      <a href="#appearances">Appearances</a>
-      <a href="#gallery">Gallery</a>
-      <a href="#create">Create</a>
-      <a href="#contact">Contact</a>
-    </nav>
-  </header>
-
-  <!-- ============================================================
-       HERO / HEADER
-       Hero photo placeholder behind the EP title.
+       HERO / HEADER  (short, wide banner — matches the PDF)
+       Full-width hero photo behind the EP title.
+       Title sits on the RIGHT, "OUT NOW" directly beneath it.
        Swap the .photo block for an <img> when the real photo arrives.
        ============================================================ -->
-  <section class="hero">
+  <header class="hero" id="top">
     <!-- PHOTO PLACEHOLDER: replace this block with the hero image -->
     <div class="photo photo--hero">PHOTO HERE — header</div>
 
@@ -48,114 +32,139 @@
       <h1 class="hero__title">THE HEAT <span class="hero__divider">|</span> EP</h1>
       <p class="hero__tag">OUT NOW</p>
     </div>
-  </section>
+  </header>
 
   <!-- ============================================================
-       MAIN CONTENT
-       Every section sits in a soft radial glow (see .glow in CSS),
-       NOT a hard rectangle. Padding is generous; no borders.
+       TOP NAV BAR (solid red strip directly under the hero)
+       "ANNA BELT" on the left, smooth-scroll links on the right.
+       "Create" -> Burn Your Photos section.
        ============================================================ -->
+  <nav class="nav">
+    <a class="nav__brand" href="#top">ANNA BELT</a>
+    <ul class="nav__links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#releases">Releases</a></li>
+      <li><a href="#appearances">Appearances</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#create">Create</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
   <main>
 
-    <!-- ---------- ABOUT ---------- -->
+    <!-- ============================================================
+         ABOUT
+         3 columns: [vertical "ABOUT" label] [bio] [social icon column]
+         The whole thing sits in ONE soft radial glow (no hard box).
+         ============================================================ -->
     <section id="about" class="section">
-      <div class="glow glow--about">
-        <h2 class="section__title">ABOUT</h2>
-        <div class="about__body">
-          <div class="about__bio">
-            <!-- Placeholder bio copy — edit freely -->
-            <p>
-              Anna Belt is a singer/songwriter based in Nashville, Tennessee.
-              Her music is a harmony between rock, pop, indie, and folk.
-            </p>
-            <p>
-              Currently a senior at Belmont University, Anna is pursuing a
-              double major in Songwriting and Media &amp; Entertainment
-              Industries. She performs at writers' rounds, most recently
-              showcasing her newest release: THE HEAT — EP.
-            </p>
-          </div>
+      <div class="glow glow--about about">
+        <!-- Big vertical "ABOUT" label down the left edge -->
+        <h2 class="about__label section__title">ABOUT</h2>
 
-          <!-- ---------- SOCIAL ICONS ----------
-               Placeholders for now (Spotify, Apple Music, Instagram,
-               TikTok, YouTube). Swap the text for real icon SVGs/links. -->
-          <ul class="socials" aria-label="Social links">
-            <li><a href="#" class="social" aria-label="Spotify">SP</a></li>
-            <li><a href="#" class="social" aria-label="Apple Music">AM</a></li>
-            <li><a href="#" class="social" aria-label="Instagram">IG</a></li>
-            <li><a href="#" class="social" aria-label="TikTok">TT</a></li>
-            <li><a href="#" class="social" aria-label="YouTube">YT</a></li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- ---------- RELEASES ---------- -->
-    <section id="releases" class="section">
-      <div class="glow glow--releases">
-        <h2 class="section__title">RELEASES</h2>
-        <div class="releases__body">
-          <p class="releases__blurb">
-            Here is where a blurb about the most recent release will go.
-            This should be good content for anyone doing publicity on the
-            song. It can be about 2–3 sentences long.
+        <!-- Bio copy — placeholder, edit freely -->
+        <div class="about__bio">
+          <p>
+            Anna Belt is a singer/songwriter based in Nashville, Tennessee.
+            Her music is a harmony between rock, pop, indie, and folk.
           </p>
-          <!-- PHOTO PLACEHOLDER: release artwork / promo photo -->
-          <div class="photo photo--release">PHOTO HERE — release</div>
+          <p>
+            Currently a senior at Belmont University, Anna is pursuing a
+            double major in Songwriting and Media &amp; Entertainment
+            Industries. She frequently performs at writers' rounds, most
+            recently showcasing her newest release: THE HEAT — EP.
+          </p>
         </div>
-      </div>
-    </section>
 
-    <!-- ---------- APPEARANCES ----------
-         Each row is formatted: date | time | venue | title | url -->
-    <section id="appearances" class="section">
-      <div class="glow glow--appearances">
-        <h2 class="section__title">APPEARANCES</h2>
-        <ul class="appearances__list">
-          <li class="appearance">
-            <span class="appearance__date">DATE</span>
-            <span class="appearance__time">TIME</span>
-            <span class="appearance__venue">VENUE</span>
-            <span class="appearance__name">TITLE</span>
-            <a class="appearance__url" href="#">URL</a>
-          </li>
-          <li class="appearance">
-            <span class="appearance__date">DATE</span>
-            <span class="appearance__time">TIME</span>
-            <span class="appearance__venue">VENUE</span>
-            <span class="appearance__name">TITLE</span>
-            <a class="appearance__url" href="#">URL</a>
-          </li>
-          <li class="appearance">
-            <span class="appearance__date">DATE</span>
-            <span class="appearance__time">TIME</span>
-            <span class="appearance__venue">VENUE</span>
-            <span class="appearance__name">TITLE</span>
-            <a class="appearance__url" href="#">URL</a>
-          </li>
-          <li class="appearance">
-            <span class="appearance__date">DATE</span>
-            <span class="appearance__time">TIME</span>
-            <span class="appearance__venue">VENUE</span>
-            <span class="appearance__name">TITLE</span>
-            <a class="appearance__url" href="#">URL</a>
-          </li>
-          <li class="appearance">
-            <span class="appearance__date">DATE</span>
-            <span class="appearance__time">TIME</span>
-            <span class="appearance__venue">VENUE</span>
-            <span class="appearance__name">TITLE</span>
-            <a class="appearance__url" href="#">URL</a>
-          </li>
+        <!-- Social icon column (far right): Spotify, Apple Music,
+             Instagram, TikTok, YouTube. Placeholders for now —
+             swap the 2-letter text for real icon SVGs + links. -->
+        <ul class="socials socials--column" aria-label="Social links">
+          <li><a href="#" class="social" aria-label="Spotify">SP</a></li>
+          <li><a href="#" class="social" aria-label="Apple Music">AM</a></li>
+          <li><a href="#" class="social" aria-label="Instagram">IG</a></li>
+          <li><a href="#" class="social" aria-label="TikTok">TT</a></li>
+          <li><a href="#" class="social" aria-label="YouTube">YT</a></li>
         </ul>
       </div>
     </section>
 
-    <!-- ---------- GALLERY ----------
-         Grid of photo placeholders. Add/remove .photo blocks freely. -->
+    <!-- ============================================================
+         RELEASES
+         2 columns: [title on left] [blurb on right]. No photo.
+         ============================================================ -->
+    <section id="releases" class="section">
+      <div class="glow glow--releases releases">
+        <h2 class="section__title releases__title">RELEASES</h2>
+        <p class="releases__blurb">
+          Here is where a blurb about the most recent release will go.
+          This should be good content for anyone doing publicity on the
+          song. It can be about 2–3 sentences long.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         APPEARANCES
+         Title, then 2 columns: [rows on left] [portrait photo on right].
+         Each row: date | time | venue | title | url
+         ============================================================ -->
+    <section id="appearances" class="section">
+      <div class="glow glow--appearances appearances">
+        <h2 class="section__title">APPEARANCES</h2>
+        <div class="appearances__body">
+          <ul class="appearances__list">
+            <li class="appearance">
+              <span class="appearance__date">DATE</span>
+              <span class="appearance__time">TIME</span>
+              <span class="appearance__venue">VENUE</span>
+              <span class="appearance__name">TITLE</span>
+              <a class="appearance__url" href="#">URL</a>
+            </li>
+            <li class="appearance">
+              <span class="appearance__date">DATE</span>
+              <span class="appearance__time">TIME</span>
+              <span class="appearance__venue">VENUE</span>
+              <span class="appearance__name">TITLE</span>
+              <a class="appearance__url" href="#">URL</a>
+            </li>
+            <li class="appearance">
+              <span class="appearance__date">DATE</span>
+              <span class="appearance__time">TIME</span>
+              <span class="appearance__venue">VENUE</span>
+              <span class="appearance__name">TITLE</span>
+              <a class="appearance__url" href="#">URL</a>
+            </li>
+            <li class="appearance">
+              <span class="appearance__date">DATE</span>
+              <span class="appearance__time">TIME</span>
+              <span class="appearance__venue">VENUE</span>
+              <span class="appearance__name">TITLE</span>
+              <a class="appearance__url" href="#">URL</a>
+            </li>
+            <li class="appearance">
+              <span class="appearance__date">DATE</span>
+              <span class="appearance__time">TIME</span>
+              <span class="appearance__venue">VENUE</span>
+              <span class="appearance__name">TITLE</span>
+              <a class="appearance__url" href="#">URL</a>
+            </li>
+          </ul>
+
+          <!-- PHOTO PLACEHOLDER: portrait photo to the right of the list -->
+          <div class="photo photo--appearance">PHOTO HERE — appearances</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         GALLERY
+         Centered title, 2 rows x 5 columns grid of photo placeholders.
+         ============================================================ -->
     <section id="gallery" class="section">
-      <div class="glow glow--gallery">
-        <h2 class="section__title">GALLERY</h2>
+      <div class="glow glow--gallery gallery">
+        <h2 class="section__title gallery__title">GALLERY</h2>
         <div class="gallery__grid">
           <div class="photo photo--gallery">PHOTO HERE — gallery 1</div>
           <div class="photo photo--gallery">PHOTO HERE — gallery 2</div>
@@ -171,12 +180,18 @@
       </div>
     </section>
 
-    <!-- ---------- BURN YOUR PHOTOS (the "Create" section) ----------
-         Phase 1 (now): a button that looks like it's on fire.
-         Charred/uneven burnt-paper edge + ember-glow flicker on hover.
-         Clicking scrolls to the "coming soon" note below. -->
-    <section id="create" class="section">
-      <div class="glow glow--create">
+    <!-- ============================================================
+         BOTTOM SPLIT — two columns, side by side (matches the PDF):
+           LEFT  = Burn Your Photos  (the "Create" section)
+           RIGHT = Contact
+         ============================================================ -->
+    <section class="section bottom">
+
+      <!-- ---------- BURN YOUR PHOTOS (left) ----------
+           Phase 1 (now): a button that looks like it's on fire.
+           Charred/uneven burnt-paper edge + ember-glow flicker on hover.
+           Clicking scrolls to the "coming soon" note below. -->
+      <div id="create" class="glow glow--create create">
         <h2 class="section__title">BURN YOUR PHOTOS</h2>
         <p class="create__sub">apply "THE HEAT" camera filters to your pictures</p>
 
@@ -203,31 +218,21 @@
              Build this in Phase 2.
              ============================================================ -->
       </div>
-    </section>
 
-    <!-- ---------- CONTACT ---------- -->
-    <section id="contact" class="section">
-      <div class="glow glow--contact">
+      <!-- ---------- CONTACT (right) ---------- -->
+      <div id="contact" class="glow glow--contact contact">
         <h2 class="section__title">CONTACT</h2>
         <p class="contact__email">
           <a href="mailto:connect@cuecreative.media">connect@cuecreative.media</a>
         </p>
       </div>
+
     </section>
 
   </main>
 
-  <!-- ============================================================
-       FOOTER — social icon placeholders repeated for easy reach
-       ============================================================ -->
+  <!-- Slim footer (unobtrusive) -->
   <footer class="footer">
-    <ul class="socials socials--footer" aria-label="Social links">
-      <li><a href="#" class="social" aria-label="Spotify">SP</a></li>
-      <li><a href="#" class="social" aria-label="Apple Music">AM</a></li>
-      <li><a href="#" class="social" aria-label="Instagram">IG</a></li>
-      <li><a href="#" class="social" aria-label="TikTok">TT</a></li>
-      <li><a href="#" class="social" aria-label="YouTube">YT</a></li>
-    </ul>
     <p class="footer__copy">© Anna Belt — THE HEAT | EP</p>
   </footer>
 

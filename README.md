@@ -16,11 +16,12 @@ Replace it with an image using a relative path:
 ```html
 <img class="photo--hero" src="images/hero.jpg" alt="Anna Belt" />
 ```
-The labels (`header`, `release`, `gallery 1`…`gallery 10`) tell you which photo goes where.
+The labels (`header`, `appearances`, `gallery 1`…`gallery 10`) tell you which photo goes where.
 
 ## Social icons
-The `SP / AM / IG / TT / YT` circles are placeholders. Swap the text for real
-icon SVGs and set each link's `href`. They live in the About section and the footer.
+The `SP / AM / IG / TT / YT` rounded squares are placeholders. Swap the text for
+real icon SVGs and set each link's `href`. They live in the social column on the
+right of the About section.
 
 ## Burn Your Photos
 - **Phase 1 (done):** the on-fire button with a charred edge + ember flicker/text
