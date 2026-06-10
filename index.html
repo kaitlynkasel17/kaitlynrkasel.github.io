@@ -25,13 +25,15 @@
        Swap the .photo block for an <img> when the real photo arrives.
        ============================================================ -->
   <header class="hero" id="top">
-    <!-- PHOTO PLACEHOLDER: replace this block with the hero image -->
-    <div class="photo photo--hero">PHOTO HERE — header</div>
-
-    <div class="hero__overlay">
-      <h1 class="hero__title">THE HEAT <span class="hero__divider">|</span> EP</h1>
-      <p class="hero__tag">OUT NOW</p>
-    </div>
+    <!-- Real header banner. NOTE: the title ("THE HEAT | DOUBLE SINGLE")
+         and "OUT NOW" are baked INTO this image, so there is no separate
+         HTML text overlay here (that would double up the words).
+         To swap in a new banner later, just replace images/hero.jpg. -->
+    <img
+      class="hero__img"
+      src="images/hero.jpg"
+      alt="Anna Belt — THE HEAT, Double Single, Out Now"
+    />
   </header>
 
   <!-- ============================================================
