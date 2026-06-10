@@ -1,4 +1,4 @@
-# Anna Belt — THE HEAT | EP
+# Anna Belt — THE HEAT | Double Single
 
 Static one-page site. Plain HTML + CSS, no build step. Deploys to GitHub Pages as-is.
 
